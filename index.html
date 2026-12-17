@@ -197,23 +197,23 @@ details[open].panel summary:after{content:"−"}
 .rsub{color:var(--muted);margin:0 0 10px;font-size:15px}
 .rgrid{columns:2 300px;column-gap:12px}
 .rgrid>*{break-inside:avoid;margin:0 0 12px}
-.phase{background:var(--tw);border-radius:18px;padding:14px 15px 12px}
-.phase .ph{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.phase .ph i{width:40px;height:40px;border-radius:50%;background:var(--tc);display:grid;place-items:center;flex:none;font:700 15px Lato;color:#fff;font-style:normal}
-.phase .ph i svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.phase h3{margin:0;font-size:23px}
-.phase .ph small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
-.phase ul{list-style:none;margin:0;padding:0}
-.phase li{position:relative;padding:6px 0 6px 22px;line-height:1.45;font-size:15.5px}
-.phase li+li{border-top:1px solid color-mix(in srgb,var(--tc) 18%,transparent)}
-.phase li:before{content:"";position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--tc)}
-.phase.night{background:linear-gradient(165deg,var(--night1),var(--night2));color:#EEE8F8}
-.phase.night .ph small{color:#BDB5DA}
-.phase.night .ph i{background:#F2D48A}
-.phase.night .ph i svg{stroke:#2A2250}
-.phase.night li+li{border-top-color:rgba(255,255,255,.12)}
-.phase.night li:before{background:#F2D48A}
-.phase.night q{display:block;margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);font:19px/1.35 "Patrick Hand";color:#FFF3D6;quotes:none}
+.rphase{background:var(--tw);border-radius:18px;padding:14px 15px 12px}
+.rphase .ph{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rphase .ph i{width:40px;height:40px;border-radius:50%;background:var(--tc);display:grid;place-items:center;flex:none;font:700 15px Lato;color:#fff;font-style:normal}
+.rphase .ph i svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rphase h3{margin:0;font-size:23px}
+.rphase .ph small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
+.rphase ul{list-style:none;margin:0;padding:0}
+.rphase li{position:relative;padding:6px 0 6px 22px;line-height:1.45;font-size:15.5px}
+.rphase li+li{border-top:1px solid color-mix(in srgb,var(--tc) 18%,transparent)}
+.rphase li:before{content:"";position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.rphase.night{background:linear-gradient(165deg,var(--night1),var(--night2));color:#EEE8F8}
+.rphase.night .ph small{color:#BDB5DA}
+.rphase.night .ph i{background:#F2D48A}
+.rphase.night .ph i svg{stroke:#2A2250}
+.rphase.night li+li{border-top-color:rgba(255,255,255,.12)}
+.rphase.night li:before{background:#F2D48A}
+.rphase.night q{display:block;margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);font:19px/1.35 "Patrick Hand";color:#FFF3D6;quotes:none}
 .wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .wins div{background:var(--tw);border-radius:16px;padding:11px 13px;font-size:15px;line-height:1.4}
 .wins .pill{margin-bottom:6px}
@@ -586,7 +586,7 @@ const bold=s=>s.replace(/^([^:\s]+(?:\s[^:\s]+){0,2}):/,'<b>$1:</b>');
 function drawRules(){
   const R_=Object.fromEntries(D.rules.map(([t,i])=>[t,i]));
   const li=a=>a.map(x=>`<li>${bold(esc(fill(x)))}</li>`).join('');
-  const ph=(cls,tc,tw,ic,title,sub,items,extra='')=>`<div class="phase ${cls}" style="--tc:${tc};--tw:${tw}"><div class="ph"><i><svg viewBox="0 0 24 24">${RI[ic]}</svg></i><div><h3>${title}</h3><small>${sub}</small></div></div><ul>${li(items)}</ul>${extra}</div>`;
+  const ph=(cls,tc,tw,ic,title,sub,items,extra='')=>`<div class="rphase ${cls}" style="--tc:${tc};--tw:${tw}"><div class="ph"><i><svg viewBox="0 0 24 24">${RI[ic]}</svg></i><div><h3>${title}</h3><small>${sub}</small></div></div><ul>${li(items)}</ul>${extra}</div>`;
   let h=`<div class="jump">${[['r-jogar','Como jogar'],['r-vence','Quem vence'],['r-dicas','Dicas'],['r-pers','Personagens'],['r-niveis','Níveis'],['r-pdf','PDF']].map(([id,l])=>`<button data-jump="${id}">${l}</button>`).join('')}</div>`;
   h+=`<div class="rhero"><h2>Em 2 minutos</h2><p>Uma cidade com ${esc(team('l').toLowerCase())} escondidos. À noite eles atacam. De dia, todos conversam e votam para tirar alguém.</p>
    <div class="rwin"><div><b>${esc(team('v'))}</b>vencem quando todos os ${esc(team('l').toLowerCase())} saírem.</div><div><b>${esc(team('l'))}</b>vencem quando sobrarem só eles.</div></div></div>`;
