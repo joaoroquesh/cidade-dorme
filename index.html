@@ -130,7 +130,7 @@ a{color:var(--v)}
 .status span{font-size:12.5px;color:var(--muted)}
 
 .script{list-style:none;padding:0;margin:12px 0;counter-reset:s}
-.step{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--tc);border-radius:16px;padding:12px 12px 12px 10px;margin:8px 0;cursor:pointer;position:relative;box-shadow:var(--shadow)}
+.step{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid color-mix(in srgb,var(--tc) 38%,var(--line));border-radius:16px;padding:12px;margin:8px 0;cursor:pointer;position:relative;box-shadow:var(--shadow)}
 .step .art,.step .gi{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover;background:var(--bg2)}
 .step .gi{display:grid;place-items:center;color:var(--muted)}
 .step .gi svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -183,6 +183,58 @@ details[open].panel summary:after{content:"−"}
 .page .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 .rl{margin:4px 0;padding-left:20px}
 .rl li{margin:3px 0}
+/* regras (página) */
+.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin:10px 0 2px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px}
+.rhero{background:linear-gradient(160deg,var(--night1),var(--night2));color:#F4EEDC;border-radius:20px;padding:18px 18px 16px;margin:12px 0}
+.rhero h2{color:#FFF3D6;margin:0 0 6px}
+.rhero p{margin:0 0 12px;font-size:16.5px;line-height:1.55;color:#E4DDF2}
+.rwin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rwin div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.4}
+.rwin b{display:block;font:20px/1.1 "Patrick Hand";font-weight:400;margin-bottom:2px}
+.rsec{font:25px/1.1 "Patrick Hand";margin:26px 0 4px;scroll-margin-top:76px}
+.rsub{color:var(--muted);margin:0 0 10px;font-size:15px}
+.rgrid{columns:2 300px;column-gap:12px}
+.rgrid>*{break-inside:avoid;margin:0 0 12px}
+.phase{background:var(--tw);border-radius:18px;padding:14px 15px 12px}
+.phase .ph{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.phase .ph i{width:40px;height:40px;border-radius:50%;background:var(--tc);display:grid;place-items:center;flex:none;font:700 15px Lato;color:#fff;font-style:normal}
+.phase .ph i svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phase h3{margin:0;font-size:23px}
+.phase .ph small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
+.phase ul{list-style:none;margin:0;padding:0}
+.phase li{position:relative;padding:6px 0 6px 22px;line-height:1.45;font-size:15.5px}
+.phase li+li{border-top:1px solid color-mix(in srgb,var(--tc) 18%,transparent)}
+.phase li:before{content:"";position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.phase.night{background:linear-gradient(165deg,var(--night1),var(--night2));color:#EEE8F8}
+.phase.night .ph small{color:#BDB5DA}
+.phase.night .ph i{background:#F2D48A}
+.phase.night .ph i svg{stroke:#2A2250}
+.phase.night li+li{border-top-color:rgba(255,255,255,.12)}
+.phase.night li:before{background:#F2D48A}
+.phase.night q{display:block;margin:10px 0 2px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.08);font:19px/1.35 "Patrick Hand";color:#FFF3D6;quotes:none}
+.wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.wins div{background:var(--tw);border-radius:16px;padding:11px 13px;font-size:15px;line-height:1.4}
+.wins .pill{margin-bottom:6px}
+.tips{background:var(--bg2);border-radius:18px;padding:14px 15px}
+.tips ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.tips li{counter-increment:t;display:flex;gap:10px;padding:6px 0;line-height:1.45;font-size:15.5px}
+.tips li:before{content:counter(t);flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 13px Lato;color:var(--muted)}
+.rteam{display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+.rteam span.n{color:var(--muted);font-size:14px}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.rlist button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--tw);border:0;border-radius:16px;padding:9px 12px 9px 9px;width:100%}
+.rlist img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none}
+.rlist b{display:block;font:20px/1.1 "Patrick Hand";font-weight:400}
+.rlist small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+.rlist .go{margin-left:auto;color:var(--muted);font-size:22px;flex:none}
+.lv3{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.lv3>div{background:var(--tw);border-radius:16px;padding:12px 13px}
+.lv3 b{font:21px "Patrick Hand";font-weight:400;color:var(--tc);display:block}
+.lv3 .note{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:0;background:var(--card);border-radius:999px;padding:4px 10px;font-size:13.5px}
 .levels{display:grid;gap:8px}
 .levels div{background:var(--bg2);border-radius:14px;padding:10px 12px;font-size:14.5px}
 .levels b{font:20px "Patrick Hand";font-weight:400;display:block;color:var(--tc)}
@@ -524,17 +576,37 @@ function drawGame(){
 
 /* ---------- regras ---------- */
 const ORDER=['v','c','l','a','s'];
+const TW={v:'var(--vw)',l:'var(--lw)',s:'var(--sw)',a:'var(--aw)',c:'var(--cw)'};
+const RI={
+ prep:'<path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4"/>',
+ night:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ vote:'<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.2-3.3L4 13.5a1.5 1.5 0 0 1 2.6-1.5L8 14"/>'};
+const bold=s=>s.replace(/^([^:\s]+(?:\s[^:\s]+){0,2}):/,'<b>$1:</b>');
 function drawRules(){
-  let h=`<div class="panel"><h2 style="margin-top:0">Em 2 minutos</h2><p style="margin:0">${esc(fill(D.intro))}</p></div>`;
-  h+=D.rules.map(([t,items])=>`<div class="panel"><h3 style="margin-top:0">${esc(t)}</h3><ul class="rl">${items.map(i=>`<li>${esc(fill(i))}</li>`).join('')}</ul></div>`).join('');
-  h+=`<p class="say">${esc(fill(D.say))}</p>`;
-  h+=`<div class="panel"><h3 style="margin-top:0">Cada personagem</h3><p class="note" style="margin-top:0">Toque para ver quando acorda, o que faz, como vence e as dúvidas comuns.</p>`+
-    ORDER.map(t=>`<p class="lbl" style="margin-top:12px">${esc(team(t))}</p><div class="whoGrid">`+D.roles.filter(r=>r.t===t).map(r=>`<button data-info="${r.k}">${art(r.k,'')}${esc(nm(r.k))}</button>`).join('')+'</div>').join('')+`</div>`;
-  const lc=['var(--c)','var(--v)','var(--l)'];
-  h+=`<div class="panel"><h3 style="margin-top:0">Três níveis de personagens</h3><div class="levels">`+
-    D.levels.map(([t,sub,ks],i)=>`<div style="--tc:${lc[i]}"><b>${esc(t)}</b><span class="note">${esc(sub)}</span><br>${esc(ks.map(nm).join(', '))}</div>`).join('')+
-    `</div><p class="note">Nossa sugestão: as regras originais não trazem uma tabela oficial.</p></div>`;
-  h+=`<div class="dl" style="margin:14px 0">${DL.regras}</div>`;
+  const R_=Object.fromEntries(D.rules.map(([t,i])=>[t,i]));
+  const li=a=>a.map(x=>`<li>${bold(esc(fill(x)))}</li>`).join('');
+  const ph=(cls,tc,tw,ic,title,sub,items,extra='')=>`<div class="phase ${cls}" style="--tc:${tc};--tw:${tw}"><div class="ph"><i><svg viewBox="0 0 24 24">${RI[ic]}</svg></i><div><h3>${title}</h3><small>${sub}</small></div></div><ul>${li(items)}</ul>${extra}</div>`;
+  let h=`<div class="jump">${[['r-jogar','Como jogar'],['r-vence','Quem vence'],['r-dicas','Dicas'],['r-pers','Personagens'],['r-niveis','Níveis'],['r-pdf','PDF']].map(([id,l])=>`<button data-jump="${id}">${l}</button>`).join('')}</div>`;
+  h+=`<div class="rhero"><h2>Em 2 minutos</h2><p>Uma cidade com ${esc(team('l').toLowerCase())} escondidos. À noite eles atacam. De dia, todos conversam e votam para tirar alguém.</p>
+   <div class="rwin"><div><b>${esc(team('v'))}</b>vencem quando todos os ${esc(team('l').toLowerCase())} saírem.</div><div><b>${esc(team('l'))}</b>vencem quando sobrarem só eles.</div></div></div>`;
+  h+=`<h2 class="rsec" id="r-jogar">Como jogar</h2><p class="rsub">Uma rodada é sempre assim: a cidade dorme, acorda, conversa e vota.</p><div class="rgrid">`+
+    ph('','var(--c)','var(--cw)','prep','1 · Preparar','Antes da primeira noite',R_['Preparar'])+
+    ph('night','','','night','2 · A noite','Todos de olhos fechados',R_['A noite'],`<q>${esc(fill(D.say))}</q>`)+
+    ph('','var(--s)','var(--sw)','day','3 · O dia','Todos acordados',R_['O dia'])+
+    ph('','var(--l)','var(--lw)','vote','4 · A votação','No fim de cada dia',R_['A votação'])+`</div>`;
+  const wv=R_['Quem vence'];const wt=['v','l','s','a'];
+  h+=`<h2 class="rsec" id="r-vence">Quem vence</h2><div class="wins">`+wv.map((x,i)=>{const m=fill(x).match(/^([^:]+):\s*(.*)$/);const t=wt[i];
+    return `<div style="--tw:${TW[t]}"><span class="pill" style="--tc:${TC[t]}">${esc(m?m[1]:'')}</span><br>${esc((s=>s.charAt(0).toUpperCase()+s.slice(1))(m?m[2]:fill(x)))}</div>`}).join('')+`</div>`;
+  h+=`<h2 class="rsec" id="r-dicas">Dicas para o narrador</h2><div class="tips"><ol>${R_['Dicas para o narrador'].map(x=>`<li><span>${esc(fill(x))}</span></li>`).join('')}</ol></div>`;
+  h+=`<h2 class="rsec" id="r-pers">Cada personagem</h2><p class="rsub">Toque num personagem para ver quando acorda, o que faz, como vence e as dúvidas comuns.</p>`+
+    ORDER.map(t=>`<div class="rteam">${pill(t)}<span class="n">${D.roles.filter(r=>r.t===t).length} ${D.roles.filter(r=>r.t===t).length>1?'personagens':'personagem'}</span></div><div class="rlist">`+
+      D.roles.filter(r=>r.t===t).map(r=>`<button data-info="${r.k}" style="--tw:${TW[t]}">${art(r.k,'')}<span><b>${esc(nm(r.k))}</b><small>${esc(fill(r.card))}</small></span><span class="go">›</span></button>`).join('')+`</div>`).join('');
+  const lc=['c','s','l'];
+  h+=`<h2 class="rsec" id="r-niveis">Três níveis de personagens</h2><p class="rsub">Comece pelo primeiro e acrescente personagens aos poucos.</p><div class="lv3">`+
+    D.levels.map(([t,sub,ks],i)=>`<div style="--tc:${TC[lc[i]]};--tw:${TW[lc[i]]}"><b>${esc(t)}</b><span class="note">${esc(sub)}</span><div class="chips">${ks.map(k=>`<button data-info="${k}">${esc(nm(k))}</button>`).join('')}</div></div>`).join('')+
+    `</div><p class="note">Nossa sugestão: as regras originais não trazem uma tabela oficial.</p>`;
+  h+=`<div class="dl" id="r-pdf" style="margin:14px 0;scroll-margin-top:76px">${DL.regras}</div>`;
   $('#rules').innerHTML=h;
 }
 
@@ -545,10 +617,11 @@ const DL={
  cartas:`<a href="cartas-santos-e-inimigos.pdf" download>${dlI}<div>Cartas para imprimir em casa<span>48 cartas em 6 folhas A4, 9 por folha</span></div></a>
   <a href="versos-santos-e-inimigos.pdf" download>${dlI}<div>Verso das cartas<span>1 folha A4: imprima no verso de cada folha de cartas</span></div></a>
   <a href="grafica-folhas-A3-frente-e-verso.pdf" download>${dlI}<div>Para gráfica: folhas A3<span>3 folhas frente e verso, 16 cartas cada, com marcas de corte</span></div></a>
+  <a href="grafica-folhas-A4-frente-e-verso.pdf" download>${dlI}<div>Para gráfica: folhas A4<span>6 folhas A4 deitadas, frente e verso, 8 cartas cada, com marcas de corte</span></div></a>
   <a href="grafica-cartas-individuais-com-sangria.pdf" download>${dlI}<div>Para gráfica: cartas individuais<span>69 × 94 mm com sangria, frente e verso</span></div></a>`};
 const DECK=['lobo','pai','lobomau','aldeao','vidente','bruxa','cacador','cupido','menina','salvador','anciao','bode','idiota','irmaos','raposa','urso','juiz','cavaleiro','aldeao2','ator','capitao','ladrao','crianca','caolobo','serva','lobobranco','flautista','anjo','sectario'];
 function drawCards(){
-  let h=`<div class="panel"><p style="margin:0">As cartas têm 63 × 88 mm. A moldura é igual em todas, para ninguém descobrir o time pela borda: o time aparece na etiqueta embaixo do nome. Toque numa carta para ler as regras.</p>${S.ver==='orig'?`<p class="note" style="margin:8px 0 0">As cartas impressas usam os nomes de Santos e Inimigos.</p>`:''}</div>`;
+  let h=`<div class="panel"><p style="margin:0">As cartas têm 63 × 88 mm depois de cortadas (69 × 94 mm com a sangria de 3 mm dos arquivos para gráfica). A moldura é igual em todas, para ninguém descobrir o time pela borda: o time aparece na etiqueta embaixo do nome. Toque numa carta para ler as regras.</p>${S.ver==='orig'?`<p class="note" style="margin:8px 0 0">As cartas impressas usam os nomes de Santos e Inimigos.</p>`:''}</div>`;
   h+=`<div class="dl">${DL.cartas}</div>`;
   h+=`<div class="panel verso"><img src="cartas/verso.webp" alt="Verso das cartas: lua cheia atrás da cidade e o título Cidade Dorme"><div><h3 style="margin-top:0">Verso</h3><p class="note" style="margin:0">A lua cheia atrás da cidade, com o título Cidade Dorme. É igual em todas as cartas.</p></div></div>`;
   h+=`<div class="deck">`+DECK.map(k=>`<button data-info="${k}" aria-label="${esc(nm(k))}"><img src="cartas/${IMG[k]}.webp" alt="Carta ${esc(R[k].names[0])}" loading="lazy"></button>`).join('')+`</div>`;
@@ -594,6 +667,7 @@ function newGame(){if(!confirm('Encerrar esta partida e voltar para a montagem?'
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-close]')){closeSheet();return}
+  const jp=t.closest('[data-jump]');if(jp){const el=document.getElementById(jp.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   const inf=t.closest('[data-info]');if(inf){e.stopPropagation();openSheet(inf.dataset.info);return}
   if(t.closest('[data-menu]')){openMenu();return}
   if(t.closest('[data-closemenu]')){closeMenu();return}
