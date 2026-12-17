@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cidade Dorme: mesa do narrador</title>
+<link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png">
 <meta name="description" content="Mesa do narrador para o jogo Cidade Dorme, na versão Santos e Inimigos. Monte a partida, conduza noites e dias em sequência, registre quem sai e consulte as regras e as cartas.">
 <meta name="theme-color" content="#161D3C">
 <script>(function(){try{var t=(JSON.parse(localStorage.getItem('cd-mesa3')||'{}').theme)||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
@@ -60,6 +61,7 @@ a{color:var(--v)}
 .seg{display:flex;background:var(--bg2);border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+:root[data-theme=dark] .seg button.on{background:#3A4170;color:#fff;box-shadow:inset 0 0 0 1px rgba(242,212,138,.45)}
 .stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .stepper button{width:52px;height:52px;border:0;background:transparent;font-size:26px}
 .stepper output{min-width:54px;text-align:center;font:34px/1 "Patrick Hand"}
@@ -213,7 +215,7 @@ details[open].panel summary:after{content:"−"}
 .faq b{display:block}
 .shcard{display:block;width:min(260px,70%);margin:14px auto 0;border-radius:14px;box-shadow:0 10px 22px -14px rgba(0,0,0,.7)}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14.5px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:90vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast.on{opacity:1;transform:translateX(-50%)}
 .toast button{background:none;border:0;color:var(--gold);font-weight:700;margin-left:8px;text-decoration:underline}
 :root[data-theme=light] .toast button{color:#F2D48A}
 @media (min-width:700px){.roles{grid-template-columns:repeat(4,1fr)}.deck{grid-template-columns:repeat(4,1fr)}}
@@ -505,6 +507,7 @@ function drawGame(){
   $('#script').innerHTML=st.map(stepHTML).join('');
   // quem saiu
   $('#outTitle').textContent=p.night?'Quem saiu nesta noite?':'Quem saiu neste dia?';
+  $('#outNote').textContent=p.night?'Toque na vítima depois que os inimigos escolherem e o Juiz agir.':'Toque em quem saiu no voto (e em quem saiu junto).';
   $('#outNote').textContent=p.night?`Toque na vítima depois que os ${lobosWord()} e o ${nm('bruxa')} agirem.`:'Toque em quem saiu no voto, e em quem saiu junto.';
   const vivos=T.filter(t=>!S.g.out[t.id]);
   $('#alive').innerHTML=vivos.map(t=>`<button class="tok" data-tok="${t.id}" style="--tc:${TC[R[t.k].t]}">${art(t.k,'')}${esc(t.label)}</button>`).join('')||'<p class="note">Ninguém vivo.</p>';
@@ -608,7 +611,7 @@ document.addEventListener('click',e=>{
     else if(d.irm){S.irm=+d.irm;render()}
     else if(b.id==='start'){start()}
     else if(b.id==='undo'){undo()}
-    else if(b.id==='next'){act('avançou para '+ph(S.g.i+1).label,()=>{S.g.i++});scrollTo(0,0)}
+    else if(b.id==='next'){act('avançou para '+ph(S.g.i+1).label,()=>{S.g.i++});$('#toast').classList.remove('on');scrollTo(0,0)}
     else if(b.id==='back'){if(S.g.i===0){if(confirm('Voltar para a montagem? A partida será encerrada.')){U=[];S.g=blankGame();render()}}else{act('voltou para '+ph(S.g.i-1).label,()=>{S.g.i--});scrollTo(0,0)}}
     else if(d.tok){const tk=tokens().find(x=>x.id===d.tok);act(`${tk.label} saiu`,()=>{S.g.out[d.tok]={i:S.g.i}});toast(`${tk.label} saiu do jogo`,true)}
     else if(d.back){const tk=tokens().find(x=>x.id===d.back);act(`${tk.label} voltou`,()=>{delete S.g.out[d.back]});toast(`${tk.label} voltou para o jogo`,true)}
