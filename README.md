@@ -9,3 +9,5 @@ Versão católica do jogo Cidade Dorme.
 - **Menu:** regras, cartas, PDFs para imprimir e modo claro ou escuro.
 
 Arquivos para imprimir: `cartas-santos-e-inimigos.pdf` (A4, 48 cartas), `versos-santos-e-inimigos.pdf`, `regras-santos-e-inimigos.pdf`, `grafica-folhas-A3-frente-e-verso.pdf`, `grafica-folhas-A4-frente-e-verso.pdf` e `grafica-cartas-individuais-com-sangria.pdf`. As cartas têm 63 × 88 mm cortadas (69 × 94 mm com 3 mm de sangria).
+
+Inspirado em Lobisomens de Thiercelieux.

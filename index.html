@@ -606,6 +606,7 @@ function drawRules(){
     D.levels.map(([t,sub,ks],i)=>`<div style="--tc:${TC[lc[i]]};--tw:${TW[lc[i]]}"><b>${esc(t)}</b><span class="note">${esc(sub)}</span><div class="chips">${ks.map(k=>`<button data-info="${k}">${esc(nm(k))}</button>`).join('')}</div></div>`).join('')+
     `</div><p class="note">Esta divisão em níveis é uma sugestão nossa.</p>`;
   h+=`<div class="dl" id="r-pdf" style="margin:14px 0;scroll-margin-top:76px">${DL.regras}</div>`;
+  h+=`<p class="note" style="text-align:center;margin:18px 0 6px">Inspirado em Lobisomens de Thiercelieux.</p>`;
   $('#rules').innerHTML=h;
 }
 
