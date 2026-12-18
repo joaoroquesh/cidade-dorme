@@ -613,12 +613,14 @@ function drawRules(){
 /* ---------- cartas ---------- */
 const dlI='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 const DL={
- regras:`<a href="regras-santos-e-inimigos.pdf" download>${dlI}<div>Regras em PDF<span>6 páginas, A4, com QR code para esta mesa</span></div></a>`,
+ regras:`<a href="regras-santos-e-inimigos.pdf" download>${dlI}<div>Regras em livreto<span>16 páginas A5, com capa e QR code para esta mesa</span></div></a>`,
  cartas:`<a href="cartas-santos-e-inimigos.pdf" download>${dlI}<div>Cartas para imprimir em casa<span>48 cartas em 6 folhas A4, 9 por folha</span></div></a>
   <a href="versos-santos-e-inimigos.pdf" download>${dlI}<div>Verso das cartas<span>1 folha A4: imprima no verso de cada folha de cartas</span></div></a>
   <a href="grafica-folhas-A3-frente-e-verso.pdf" download>${dlI}<div>Para gráfica: folhas A3<span>3 folhas frente e verso, 16 cartas cada, com marcas de corte</span></div></a>
   <a href="grafica-folhas-A4-frente-e-verso.pdf" download>${dlI}<div>Para gráfica: folhas A4<span>6 folhas A4 deitadas, frente e verso, 8 cartas cada, com marcas de corte</span></div></a>
-  <a href="grafica-cartas-individuais-com-sangria.pdf" download>${dlI}<div>Para gráfica: cartas individuais<span>69 × 94 mm com sangria, frente e verso</span></div></a>`};
+  <a href="grafica-cartas-individuais-com-sangria.pdf" download>${dlI}<div>Para gráfica: cartas individuais<span>69 × 94 mm com sangria, frente e verso</span></div></a>
+  <a href="grafica-regras-livreto-A4-frente-e-verso.pdf" download>${dlI}<div>Para gráfica: livreto de regras em A4<span>4 folhas A4 frente e verso: dobrar ao meio e grampear</span></div></a>
+  <a href="grafica-regras-livreto-A5-com-sangria.pdf" download>${dlI}<div>Para gráfica: livreto de regras A5<span>16 páginas A5 com 3 mm de sangria, em ordem de leitura</span></div></a>`};
 const DECK=['lobo','pai','lobomau','aldeao','vidente','bruxa','cacador','cupido','menina','salvador','anciao','bode','idiota','irmaos','raposa','urso','juiz','cavaleiro','aldeao2','ator','capitao','ladrao','crianca','caolobo','serva','lobobranco','flautista','anjo','sectario'];
 function drawCards(){
   let h=`<div class="panel"><p style="margin:0">As cartas têm 63 × 88 mm depois de cortadas (69 × 94 mm com a sangria de 3 mm dos arquivos para gráfica). A moldura é igual em todas, para ninguém descobrir o time pela borda: o time aparece na etiqueta embaixo do nome. Toque numa carta para ler as regras.</p></div>`;
